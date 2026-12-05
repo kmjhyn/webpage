@@ -17,6 +17,23 @@ const NEWS_VISIBLE_ON_PHONE = 3;
 
 const news = [
   { date: 'Aug 2026', text: 'Started my Ph.D. at the University of Virginia, advised by Prof. Subigya Nepal.' },
+  {
+    date: 'Jun 2026',
+    text: (
+      <>
+        Attended the{' '}
+        <a
+          href="https://ubicomp.health/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:opacity-70"
+        >
+          UbiComp & Health Symposium 2026
+        </a>{' '}
+        at NYU Tandon.
+      </>
+    ),
+  },
   { date: 'Jun 2026', text: 'Joined mSite Project with Prof. Subigya Nepal as a summer research assistant.' },
   { date: 'Jun 2026', text: 'Served as a reviewer for IMWUT 2026.' },
   { date: 'May 2026', text: 'Launched a field study of Social Walking App project.' },
