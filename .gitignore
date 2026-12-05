@@ -1,3 +1,6 @@
 node_modules
 dist
 build
+
+# Local-only notes (unpublished research), never pushed
+PRIVATE_NOTES.md

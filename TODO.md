@@ -1,114 +1,97 @@
 # Website restructure — to-do
 
-Working list for updating the site. Open this repo in Claude Code and work through it.
+Working list for updating the site. What's already done is in [CHANGELOG.md](CHANGELOG.md).
 (This file is public like the rest of the repo — delete it when you're done.)
 
 **Goal / tone:** research-focused but not too academic — aimed at research internships
 in industry as well as academia. Short and complete beats big and half-filled:
 no "Coming soon" banners, no placeholder text.
 
-## Done
-- [x] Removed the snowfall effect and the `react-snowfall` package (Dec 2026)
+Every place to edit is marked with an `EDIT HERE` comment in the code. Search for it.
 
-## Decided — do these
+## Content to add
 
-### Structure
-- [ ] New nav: **Home · Research · Projects** (+ "CV" in the nav as a link that opens the PDF directly — no CV page)
-- [ ] **Home** (replaces the welcome splash + About page):
-  - photo + short bio (PhD student, lab, interests); one line bridging the pre-CS background
-    (Ewha German Lang. & Lit. / International Studies → Ipsos Korea CX research → CS)
-  - link row: Email (UVA address) · CV · LinkedIn · GitHub
-  - compact Education: PhD (2026–), MS (2023–2025), BA (2016–2021) — one line each
-  - **News**: short dated items, right under the bio (e.g. "Aug 2026 — Started PhD in …")
-  - footer with "Last updated" (see below)
-- [ ] **Research** (one page, no separate Publications page):
-  - Current — PhD lab + advisor; July–Aug 2026 work with the two professors
-  - Previous — Human-AI Technology Lab (Dr. Afsaneh Doryab): Social Walking, Digital Footprints.
-    **Concept, project name and my role only — no analysis or findings (unpublished)**
-  - Papers — a list below the projects; add once there's something to list
-- [ ] **Projects**: MS course projects (health app redesign, NLP, ML, multi-agent)
+### Home: `src/components/pages/Home.tsx`
+- [ ] Bio, first sentence: add the new lab and advisor. Also add the lab to the line under your name
+      ("Ph.D. student · University of Virginia").
+- [ ] Check the Ph.D. field: it currently says **Computer Science** in the bio and in Education. Fix if different.
+- [ ] News (`news` list at the top of the file): check the 4 items I added and add new ones. Professional news only.
 
-### Remove
-- [ ] Welcome splash page (`Home.tsx` as it is now)
-- [ ] Education and Work pages (content moves to Home / Research / CV)
-- [ ] Ewha Activities page (all placeholder text)
-- [ ] Blog page — its one real post becomes a News item
-- [ ] Research Portfolio page (folded into Research)
-- [ ] Skill tags (technical + soft) everywhere
-- [ ] Online courses list (Udemy/NILE) and coursework tags
-- [ ] All commented-out code and drafts (Git keeps the history)
-- [ ] All "Coming soon" banners and placeholder text
+### Research: `src/components/pages/Research.tsx`
+- [ ] `current`: fill in `lab`, `labUrl` (leave `''` since there's no lab website), `advisor` and `description`.
+      Empty fields are simply hidden, so nothing half-filled shows.
+- [ ] `current` → `projects`: add current projects once they can be public (drafts are in `PRIVATE_NOTES.md`, local only).
+      There's an example entry in the comment. Same shape as Social Walking:
+      `name`, `summary` (concept), `role` (bullet list).
+- [ ] `previous` (Human-AI Lab): check the Social Walking / Digital Footprints wording. Concept + role only, no findings.
+      The end date is written as **"Summer 2026"**; change it if you want an exact month.
+- [ ] `papers`: add when there's something to list. The Papers section appears automatically.
+- [ ] `interests`: the one-line research interests, copied from the CV. Edit if they've changed.
 
-### Content / settings
-- [ ] Contact email → UVA address (Navigation + Home)
-- [ ] Browser tab title: `index.html` says "Personal Webpage Design" → "Ji Hyun Kim"
-- [ ] "Last updated" date: a constant I edit by hand (e.g. `src/siteConfig.ts` →
-      `export const LAST_UPDATED = 'December 2026'`), shown in the footer.
-      Update it only for real content updates — not for small fixes.
-- [ ] Update the CV PDF: MS completed, PhD (Aug 2026–), RA end date, summer 2026 work.
-      Give it a stable filename (e.g. `JiHyun_Kim_CV.pdf`) and label the button "CV", not "Download".
-- [ ] New color scheme (see below)
-- [ ] GoatCounter analytics (see below)
+### Work (Ipsos): `src/components/pages/Work.tsx`
+- [ ] Case studies (`industry` → `caseStudies`): add the Channel project and the KIA Key Issue project
+      (this was a note in the old Work Portfolio code).
 
-### Bugs / cleanup
-- [ ] `Projects.tsx`: typo `bg.white/90` → `bg-white/90` (style of the "next image" button)
-- [ ] Compress the profile photo (1.4 MB PNG → JPG/WebP under ~200 KB)
-- [ ] Ewha dates don't match: 2016–2021 (Education) vs 2015–2019 (Activities page) — check against the CV (Aug 2021)
+### Projects (M.C.S. course projects): `src/components/pages/Projects.tsx`
+- [ ] Add GitHub repo links: each project has a `links` list. Add the repo there and a "Code" button appears:
+      `links: [{ label: 'Code', url: 'https://github.com/kmjhyn/REPO' }]`. You can add more, e.g. a report or slides.
+- [ ] Add other courses' projects, e.g. the gesture-based musical glove (Engineering Interactive Technologies)
+      and the Star Wars script text analysis (Exploratory Text Analytics), which are on the CV.
+      Copy an existing entry and edit it. Images are optional (`images: []`); if you have some, put them in
+      `src/assets/projects/` and import them at the top of the file.
+- [ ] Edit the existing project write-ups as needed. Projects show in the order they're listed.
 
-## Still to decide
-- [ ] Ipsos case studies (`WorkPortfolio.tsx`): keep as an "Industry work" section on Projects,
-      or drop and let the bio line + CV cover Ipsos? (leaning drop — but for industry research
-      internships, a short version could help)
-- [ ] RA timeline: CV says Human-AI Lab Jun 2024–present; RA position started Jul 2025.
-      Show as one entry "2024–2026 · MS researcher → Research Assistant"? End date?
-- [ ] New lab name, link, advisor name
-- [ ] The two summer 2026 professors + a shareable one-liner for each
-- [ ] Which current projects (mSITE, CAL, school-reentry app, …) go on the site, and how much to say
-- [ ] Personal posts: off the site entirely? (Password protection on GitHub Pages isn't real —
-      the text ships in the public JS bundle)
+### CV: `public/JiHyun_Kim_CV.pdf`
+- [ ] Update the CV: M.C.S. completed, PhD (Fall 2026–), RA end date, summer 2026 work, and **email → UVA address**
+      (it still says the Gmail address).
+      Replace the file but keep the exact name `JiHyun_Kim_CV.pdf`; nothing else needs to change.
+
+### Settings: `src/siteConfig.ts`
+- [ ] Check `EMAIL` is the UVA address you want public (currently your computing-ID address).
+- [ ] `LAST_UPDATED`: change it when you publish a real content update, not for small fixes.
+- [ ] `SCHOLAR_URL`: add once you have a Google Scholar profile. The link shows up on Home automatically.
+
+### GoatCounter (visitor stats)
+- [x] Code set: `kmjhyn` (dashboard: https://kmjhyn.goatcounter.com)
+- [x] Build, push (done 2026-12-04). Still to do: open the live site and check the dashboard. Counting only starts on the published site,
+      not on `npm run dev`.
 
 ## Optional
-- [ ] GitHub link in the link row (github.com/kmjhyn)
-- [ ] Google Scholar link once there's a paper
 - [ ] Auto-deploy with GitHub Actions instead of the manual `build → docs` step
       (skip for now if you want to learn the manual flow)
+- [ ] Clean-up: `src/components/ui/` (and most of the `@radix-ui/*` packages in `package.json`) are leftover
+      Figma components that no page uses. Harmless, but they could be deleted.
 
 ---
 
-## Color scheme
-The Dust Grey palette works and looks professional. One catch: if Dust Grey `#dad7cd` is the
-*whole page background*, the mid greens are too low-contrast to use for text and links
-(Fern on Dust Grey ≈ 2.9:1; you need 4.5:1 for readable text). So:
+## GoatCounter: what it is
+- Yes, you need your own code: sign up (free) at goatcounter.com. The code you pick becomes your
+  dashboard address, `https://YOURCODE.goatcounter.com`, and it's the only thing to paste into `src/siteConfig.ts`.
+- It shows you how many people visit the site. It's free and privacy-friendly, with no cookies, so no cookie banner is needed.
+- **Only you see the stats**, at `https://YOURCODE.goatcounter.com`. Visitors see nothing unless you make the dashboard public.
+- It shows page views per page (Home / Research / Work / Projects), where visitors came from (referrers), country, browser and screen size.
+- Your own visits while running `npm run dev` aren't counted.
 
-| Role | Color |
-|---|---|
-| Page background | white `#ffffff` |
-| Cards, nav bar, dividers, subtle sections | Dust Grey `#dad7cd` (or a lighter tint) |
-| Headings, body text | Pine Teal `#344e41` |
-| Links, buttons | Hunter Green `#3a5a40` (hover: Fern `#588157`) |
-| Small decorative accents (tag chips, borders, dots) | Dry Sage `#a3b18a` — never for text |
+## Colors
+Defined once in `src/index.css` (`@theme`). Use the names in class names, e.g. `text-pine`, `bg-hunter`.
 
-The current colors are hard-coded hex values all over the components (`#FAF8F3`, `#5A4F3D`,
-`#A8956B`, …). Better: define them once as theme colors in `src/index.css` and use names.
-
-## GoatCounter (visitor stats)
-- Free, privacy-friendly, no cookies → no cookie banner needed.
-- **Only you see the stats** at `https://YOURCODE.goatcounter.com` (visitors see nothing,
-  unless you choose to make the dashboard public).
-- Shows page views per page, where visitors came from (referrers), country, browser, screen size.
-- Setup:
-  1. Sign up at goatcounter.com and pick a code (e.g. `jihyunkim`)
-  2. Add to `index.html`, just before `</body>`:
-     `<script data-goatcounter="https://YOURCODE.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
-  3. The site uses hash URLs (`#about`, `#research`), which GoatCounter ignores by default —
-     ask Claude Code to make it count page changes too (call `goatcounter.count()` on `hashchange`)
-  4. Build, push, and check the dashboard
+| Name | Color | Use for |
+|---|---|---|
+| `pine` | `#344e41` | headings, body text |
+| `hunter` | `#3a5a40` | links, buttons |
+| `fern` | `#588157` | hover state of links/buttons |
+| `muted` | `#55675d` | dates, captions, secondary text |
+| `dust` | `#dad7cd` | borders, dividers, chips |
+| `dust-light` | `#f3f2ee` | cards, nav bar, footer |
+| `sage` | `#a3b18a` | small decorative accents (dots, side bars) — never for text |
 
 ## Edit → publish workflow (also in README)
 ```
+npm install          # once, after pulling (Tailwind was added)
 npm run dev          # preview at http://localhost:3000/webpage/ (opens automatically) while editing
 npm run build        # build the site into build/
 rm -rf docs && mv build docs
 git add . && git commit -m "message" && git push
 ```
 GitHub Pages publishes from `main` → `/docs`; the live site updates about a minute after pushing.
+Note: `docs/` is only updated when you build; run the steps above after every change you want live.

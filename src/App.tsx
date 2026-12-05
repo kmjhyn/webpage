@@ -1,67 +1,56 @@
 import { useState, useEffect } from 'react';
 import { Navigation } from './components/Navigation';
+import { Footer } from './components/Footer';
 import { Home } from './components/pages/Home';
-import { About } from './components/pages/About';
+import { Research } from './components/pages/Research';
 import { Work } from './components/pages/Work';
-import { Education } from './components/pages/Education';
-import { BlogList } from './components/pages/BlogList';
 import { Projects } from './components/pages/Projects';
-import { ResearchPortfolio } from './components/pages/ResearchPortfolio';
-import { WorkPortfolio } from './components/pages/WorkPortfolio';
-import { EwhaActivities } from './components/pages/EwhaActivities';
+
+const PAGES = ['home', 'research', 'work', 'projects'];
+
+// Old page links (from before the Dec 2026 restructure) go to the page that has that content now.
+const OLD_PAGES: Record<string, string> = {
+  about: 'home',
+  education: 'home',
+  blog: 'home',
+  'ewha-activities': 'home',
+  'research-portfolio': 'research',
+  'work-portfolio': 'work',
+};
+
+function pageFromHash() {
+  const hash = window.location.hash.slice(1);
+  if (PAGES.includes(hash)) return hash;
+  return OLD_PAGES[hash] ?? 'home';
+}
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setCurrentPage] = useState(pageFromHash);
 
-  // Handle hash-based routing
+  // Hash-based routing (#research, #work, #projects)
   useEffect(() => {
     const handleHashChange = () => {
-      const hash = window.location.hash.slice(1) || 'home';
-      setCurrentPage(hash);
+      setCurrentPage(pageFromHash());
+      window.scrollTo({ top: 0 });
     };
-
-    handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   const handleNavigate = (page: string) => {
     window.location.hash = page;
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <Home onNavigate={handleNavigate} />;
-      case 'about':
-        return <About onNavigate={handleNavigate} />;
-      case 'work':
-        return <Work onNavigate={handleNavigate} />;
-      case 'education':
-        return <Education onNavigate={handleNavigate} />;
-      case 'blog':
-        return <BlogList onNavigate={handleNavigate} />;
-      case 'projects':
-        return <Projects onNavigate={handleNavigate} />;
-      case 'research-portfolio':
-        return <ResearchPortfolio onNavigate={handleNavigate} />;
-      case 'work-portfolio':
-        return <WorkPortfolio onNavigate={handleNavigate} />;
-      case 'ewha-activities':
-        return <EwhaActivities onNavigate={handleNavigate} />;
-      default:
-        return <Home onNavigate={handleNavigate} />;
-    }
-  };
-
-      
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Navigation currentPage={currentPage} onNavigate={handleNavigate} />
-      <main>{renderPage()}</main>
+      <main className="flex-1 w-full max-w-4xl mx-auto px-6 pt-28 pb-12">
+        {currentPage === 'home' && <Home onNavigate={handleNavigate} />}
+        {currentPage === 'research' && <Research />}
+        {currentPage === 'work' && <Work />}
+        {currentPage === 'projects' && <Projects />}
+      </main>
+      <Footer />
     </div>
   );
-
 }

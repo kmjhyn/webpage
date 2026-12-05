@@ -18,8 +18,14 @@ git push -u origin main
 
 
 # making edits
+npm install   # once after pulling, if package.json changed
 npm run dev
 -> shows a localhost and/or network url
+
+Where to edit: search the code for `EDIT HERE`.
+- Settings (email, links, Last updated, GoatCounter): src/siteConfig.ts
+- CV: replace public/JiHyun_Kim_CV.pdf (keep the same filename)
+- Log content changes in CHANGELOG.md
 
 # before commit & pushing
 make edits on vs code  
